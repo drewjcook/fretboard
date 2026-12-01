@@ -1,6 +1,7 @@
 {
-  "name": "Fretboard",
+  "name": "Fretboard: Guitar Improv Practice",
   "short_name": "Fretboard",
+  "description": "See chord tones, scales and the next chord on the neck while you jam over backing tracks.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drewjcook.github.io/fretboard/sitemap.xml
