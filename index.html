@@ -17,7 +17,6 @@
 <meta property="og:image" content="https://drewjcook.github.io/fretboard/icon-512.png">
 <link rel="canonical" href="https://drewjcook.github.io/fretboard/">
 <meta property="og:url" content="https://drewjcook.github.io/fretboard/">
-
 <title>Fretboard: Guitar Improv Practice with Chord Tones and Backing Tracks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -201,6 +200,83 @@ button.danger{background:#E24B4A;color:#fff;border-color:#E24B4A}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .cmenu{max-height:calc(100vh - 12px);overflow-y:auto}
 
+
+/* THEME LAYER (2026-12-01): layered surfaces + one jewel tone per job.
+   page (darkest) < top band (header + neck) < cards < buttons.
+   pearl = selected tab, topaz = where you are / add, emerald = play + layers on,
+   amethyst = call and response, sapphire = pin toggle, slate = settings. */
+:root{
+ --bg:light-dark(#ebe4d9,#0f0c0a);
+ --band:light-dark(#f6f1ea,#18130f);
+ --panel:light-dark(#faf7f2,#1f1914);
+ --pline:light-dark(#ddd3c5,#30271f);
+ --chip:light-dark(#ffffff,#2c231d);
+ --line:light-dark(#d3c7b6,#45382e);
+ --hov:light-dark(#f2ebe0,#372c24);
+ --topaz:#E3B261;--topaz-ink:#2a1a04;--topaz-tint:light-dark(#fbeed3,#3a2c14);--topaz-txt:light-dark(#7a5212,#F0CB86);
+ --emer:#5DCAA5;--emer-ink:#04342C;--emer-tint:light-dark(#dcf2e9,#173a30);--emer-txt:light-dark(#0f6b51,#8EE0C3);
+ --ame:#B9B3F2;--ame-ink:#221a55;--ame-tint:light-dark(#ece9fc,#2a2546);--ame-line:light-dark(#9d94e6,#6c62b8);--ame-txt:light-dark(#3e3492,#D3CEFA);
+ --sap-tint:light-dark(#e0eef9,#182c3b);--sap-line:light-dark(#6fa8d6,#4a87b5);--sap-txt:light-dark(#1d5584,#A9D4F2);
+ --pearl:light-dark(#2a211b,#EFE6D6);--pearl-ink:light-dark(#faf6ef,#1d1712);
+}
+body{background:var(--bg)}
+button:hover:not([disabled]):not([aria-pressed=true]),select:hover{background:var(--hov)}
+/* top band: header and the pinned neck read as one instrument panel */
+header{background:var(--band);border-bottom:1px solid var(--pline)}
+.neck{background:var(--band);border-bottom:1px solid var(--pline);box-shadow:0 6px 14px light-dark(rgba(60,40,20,.08),rgba(0,0,0,.35))}
+/* mode tabs: pearl for the tab you're on */
+header .seg{border-color:var(--line);background:var(--chip)}
+.seg button[aria-pressed=true]{background:var(--pearl);color:var(--pearl-ink);border-color:var(--pearl);font-weight:600}
+/* pin neck: sapphire toggle */
+#pinBtn[aria-pressed=true]{background:var(--sap-tint);color:var(--sap-txt);border:1.5px solid var(--sap-line)}
+/* settings: cool slate so it sits apart from the warm controls */
+#setBtn{background:light-dark(#5d646d,#3c434c);color:#fff;border-color:transparent}
+#setBtn:hover{background:light-dark(#4c535b,#4a525c)}
+#setBtn[aria-expanded=true]{background:light-dark(#3f454c,#59626d)}
+/* transport */
+#play{background:var(--emer);color:var(--emer-ink);border-color:var(--emer);font-weight:700}
+#play:hover{background:#4fbb97}
+.crbtn{background:var(--ame-tint);color:var(--ame-txt);border:1.5px solid var(--ame-line)}
+.crbtn:hover:not([aria-pressed=true]){background:light-dark(#e2defa,#332d55)}
+.crbtn[aria-pressed=true]{background:var(--ame);color:var(--ame-ink);border-color:var(--ame);font-weight:700}
+.beats span{background:light-dark(#fffdf9,#1d1713)}
+.ph{background:var(--chip)}
+/* control area: each section becomes its own card */
+.colL,.colR{padding:14px 16px 0;display:grid;gap:12px;align-content:start}
+.colL>section,.colR>section{background:var(--panel);border:1px solid var(--pline);border-radius:14px;padding:12px 16px 14px;padding-left:16px;padding-right:16px}
+.colR{border-left:0}
+.colL>section.legend{padding-top:10px;padding-bottom:10px}
+h2{color:light-dark(#5e544b,#bfb3a5);font-weight:600;letter-spacing:.01em}
+/* selects and plain buttons sit on the card as raised wood */
+button,select{background:var(--chip);border-color:var(--line)}
+/* add a song: topaz action */
+#pasteBtn{background:var(--topaz-tint);color:var(--topaz-txt);border:1.5px solid var(--topaz);font-weight:600}
+#pasteBtn:hover{background:light-dark(#f7e3bb,#46351a)}
+/* progression: current chord in topaz */
+.chips button[aria-pressed=true],.dchip[aria-pressed=true]{background:var(--topaz);color:var(--topaz-ink);border-color:var(--topaz);font-weight:700}
+/* layer pills: emerald tint when on, dashed outline when off */
+.lpill[aria-pressed=true]{background:var(--emer-tint);color:var(--emer-txt);border:1.5px solid var(--emer)}
+.lpill[aria-pressed=false]{background:transparent;border:1.5px dashed var(--line);opacity:.75}
+/* chord shape cards */
+.ccard{background:var(--chip);border:1px solid var(--line)}
+.ccard[aria-pressed=true]{background:var(--emer-tint);border:2px solid var(--emer)}
+/* other toggles that used a plain border */
+.layer[aria-pressed=true],.secchip[aria-pressed=true]{background:var(--emer-tint)}
+.grp[aria-pressed=true]{background:var(--chip);border:1.5px solid light-dark(#9c8e7e,#8a7b6c)}
+/* settings drawer and menus */
+.dpanel,.dhead{background:var(--band)}
+.dpanel .sset,.sset{background:var(--panel);border-color:var(--pline)}
+.opt{background:var(--chip)}
+.cmenu{background:light-dark(#ffffff,#2e251f);border-color:var(--line)}
+.cmenu .cmi:hover:not([disabled]),.cmenu .cmi:focus-visible{background:var(--hov)}
+.editbox,.aibox,.drop{background:var(--panel);border-color:var(--pline)}
+footer{padding-top:22px}
+/* any other on/off toggle: emerald = on */
+button[aria-pressed=true]:not(.seg button):not(#pinBtn):not(.crbtn):not(.lpill):not(.ccard):not(.grp):not(.chips button):not(.dchip){background:var(--emer-tint);color:var(--emer-txt);border:1.5px solid var(--emer)}
+/* settings drawer: one card per group */
+.dpanel section{background:var(--panel);border:1px solid var(--pline);border-radius:14px;padding:12px 14px;margin-top:12px}
+.dpanel .seg{background:var(--chip)}
+.cols.one .colL{max-width:none}
 </style></head><body>
 <header class="pad"><h1>Fretboard</h1>
 <div class="seg" role="group" aria-label="Mode"><button id="m-song">Songs</button><button id="m-jam">Play along</button><button id="m-scale">Scales</button></div><button id="pinBtn" aria-pressed="true">Pin neck</button><select id="tuneSel" aria-label="Your guitar's tuning"><option value="0">Standard tuning</option><option value="-1">Half step down</option><option value="-2">Whole step down</option></select><span class="hsep" aria-hidden="true"></span><button id="setBtn" aria-haspopup="dialog" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button></header>
